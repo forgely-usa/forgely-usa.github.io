@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#110e0c" />
-    <meta name="description" content="Forgely privacy policy for the Forgely iOS beta and the Forgely web prototype." />
+    <meta name="description" content="Forgely privacy policy for the Forgely iOS beta, including optional accounts and cloud sync, and the Forgely web prototype." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,66 +58,107 @@
       </header>
 
       <p class="kicker">Privacy policy</p>
-      <h1>Your data stays on your device.</h1>
-      <p class="date">Effective December 16, 2026</p>
+      <h1>Your training is yours.</h1>
+      <p class="date">Effective December 24, 2026</p>
 
       <section class="summary">
         <h2>The short version</h2>
         <ul>
-          <li>Forgely has no accounts and no sign-in.</li>
-          <li>What you enter is saved only on your own device.</li>
-          <li>The Forgely iOS app does not connect to any server.</li>
-          <li>There is no analytics, no advertising, and no tracking.</li>
-          <li>We do not sell or share your data.</li>
+          <li>You can browse programs in Forgely without an account. To start a program, log workouts, open Feed, or publish, you sign in with email and password, Sign in with Apple, or Google.</li>
+          <li>When you are signed in, your profile, training logs, and programs are synced to our backend, hosted by Supabase, so they are backed up and available on your devices.</li>
+          <li>Your private training data is protected so that only your account can read it. A program you publish is readable by other people.</li>
+          <li>Your data is also saved on your iPhone, so Forgely keeps working offline.</li>
+          <li>Progress photos stay on your device and are not uploaded.</li>
+          <li>You can delete your account and its cloud data from inside the app at any time.</li>
+          <li>There is no analytics, no advertising, and no tracking. We do not sell your data.</li>
         </ul>
       </section>
 
       <section>
         <h2>What this policy covers</h2>
-        <p>This policy covers the Forgely iOS app, including beta builds distributed through Apple TestFlight, and the Forgely web prototype at <a href="https://forgely-usa.github.io/">forgely-usa.github.io</a>. Forgely is a prototype with fictional sample creators, lifters, programs, and posts.</p>
+        <p>This policy covers the Forgely iOS app, including beta builds distributed through Apple TestFlight, and the Forgely web prototype at <a href="https://forgely-usa.github.io/">forgely-usa.github.io</a>. Forgely is a prototype with fictional sample creators, lifters, programs, and posts. The web prototype has no accounts and is described separately below.</p>
+      </section>
+
+      <section>
+        <h2>Accounts and sign-in</h2>
+        <p>Accounts are handled by Supabase Auth. You can create an account or sign in with:</p>
+        <ul>
+          <li><strong>Email and password.</strong> Your password is sent to Supabase over an encrypted connection and stored there in protected (hashed) form. Forgely does not keep your password on your device.</li>
+          <li><strong>Sign in with Apple.</strong> Apple confirms who you are and shares your email address, or the private relay address Apple creates if you choose to hide your email.</li>
+          <li><strong>Google.</strong> If you choose Continue with Google, a Google sign-in page opens and shares your basic profile and email address.</li>
+        </ul>
+        <p>After you sign in, Forgely keeps you signed in with session tokens, which are stored securely in the iOS Keychain on your device.</p>
+        <p>Without an account, you can browse Discover and view program details. Starting a program, logging workouts or cardio, opening Feed, and publishing a program ask you to sign in.</p>
       </section>
 
       <section>
         <h2>What you can enter</h2>
-        <p>Forgely does not ask you to create an account. As you use it, you may enter things such as:</p>
+        <p>As you use Forgely, you may enter things such as:</p>
         <ul>
-          <li>your name or display name, and your choices during setup (goal, experience, training days, equipment, diet, and allergies);</li>
-          <li>body stats: gender, height, and weight, plus weight log entries;</li>
-          <li>workout logs, such as sets, weights, and reps, and lift entries for the strength charts;</li>
+          <li>profile details: your display name, handle, and bio, plus your choices during setup (goal, experience, training days, equipment, diet, allergies, and units);</li>
+          <li>optional body stats: gender, height, and weight, plus weight log entries, which Forgely can use to estimate calories burned and to show your progress;</li>
+          <li>workout logs, such as exercises, sets, weights, reps, and notes, and lift entries and personal records for the strength charts;</li>
+          <li>cardio logs, such as activity, duration, distance, incline, speed, notes, and estimated calories;</li>
+          <li>your custom order of lifts within a program;</li>
           <li>meal check-offs, grocery list items, and feed posts or comments you write;</li>
-          <li>programs you start or unlock, and, in creator mode, the creator profile and programs you build;</li>
-          <li>in the web prototype only, photos you choose to add (profile, meal, or progress photos).</li>
+          <li>programs you start, follow, or unlock, and, in creator mode, the creator profile and programs you build;</li>
+          <li>your app preferences, such as appearance, accent color, and notification settings;</li>
+          <li>photos you choose to add, such as a profile photo or photos on your posts.</li>
         </ul>
       </section>
 
       <section>
         <h2>Where it is stored</h2>
         <ul>
-          <li><strong>iOS app:</strong> everything is saved in a file inside the app's own storage on your iPhone (the app's Application Support folder). The app makes no network requests, so this data is not sent to us or anyone else.</li>
+          <li><strong>On your iPhone:</strong> Forgely saves your data in a file inside the app's own storage (the app's Application Support folder). This lets the app work offline and keeps your data while you are signed out. Changes made offline are queued on your device and synced when you are back online.</li>
+          <li><strong>In the cloud, when you are signed in:</strong> Forgely syncs your data to our Supabase backend (a PostgreSQL database). This includes your profile and preferences, body stats and metrics, workout logs, cardio logs, lift order, programs you create, and app activity such as meals, grocery lists, and the posts and comments you write. If the same item was changed in two places, the most recent change is kept.</li>
+          <li><strong>Photos:</strong> photos you add are saved as files on your device only. They are not uploaded to Supabase.</li>
           <li><strong>Web prototype:</strong> everything is saved in your browser's local storage on that device and browser. The web prototype loads its fonts from Google Fonts, so your browser contacts Google's font servers, which receive your IP address and browser information as part of that request. Your Forgely data is not included.</li>
         </ul>
         <p>The website is hosted on GitHub Pages. Like any web host, GitHub may process technical information such as IP addresses when pages are requested, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
       </section>
 
       <section>
-        <h2>Purchases</h2>
-        <p>In this beta, buying a program is a demo. Nothing is charged, no card or payment details are asked for or stored, and the unlock is recorded only on your device. Creator earnings, sales, and payouts shown in creator mode are generated sample numbers, and the payout account is a placeholder that collects no bank, card, or tax details.</p>
+        <h2>Who can see your data</h2>
+        <p>The database uses row-level security, which limits each record to the people allowed to see it.</p>
+        <ul>
+          <li>Your profile, body stats, workout logs, cardio logs, lift order, and the posts and comments saved with your profile can be read only by your own account.</li>
+          <li>Programs you create are private to you unless you publish them. A program you publish is marked public and can be read by other people, including people who are not signed in.</li>
+        </ul>
+        <p>Right now, the app loads only your own programs from the cloud, and Feed still shows sample content.</p>
       </section>
 
       <section>
-        <h2>Sharing</h2>
-        <p>We do not sell, rent, or share the data you enter in Forgely. Posts, comments, and programs you create stay on your device; other people in the sample feed are fictional.</p>
-        <p>If you test a beta through Apple TestFlight, Apple may share crash logs and any feedback or screenshots you send through TestFlight with the developer, under <a href="https://www.apple.com/legal/privacy/">Apple's terms and privacy policy</a>. That information comes from Apple's TestFlight service, not from data stored by Forgely.</p>
+        <h2>Notifications</h2>
+        <p>If you turn on workout reminders, Forgely schedules them on your device using iOS notifications. They are not sent from a server, and iOS asks for your permission before showing them.</p>
+      </section>
+
+      <section>
+        <h2>Purchases</h2>
+        <p>In this beta, buying a program is a demo. Nothing is charged, and no card or payment details are asked for or stored. The cloud database has a placeholder for future purchase records (called entitlements), but the app does not write purchases to it. Creator earnings, sales, and payouts shown in creator mode are generated sample numbers, and the payout account is a placeholder that collects no bank, card, or tax details. If real purchases are added later, they will be handled by Apple or another payment processor, and we will update this policy.</p>
+      </section>
+
+      <section>
+        <h2>Service providers and sharing</h2>
+        <p>We do not sell or rent your data, and Forgely does not use advertising or analytics trackers. We use these services to run Forgely:</p>
+        <ul>
+          <li><strong>Supabase</strong> provides sign-in and hosts the database where synced data is stored. Like any online service, it processes technical information such as IP addresses when the app connects.</li>
+          <li><strong>Apple</strong> provides Sign in with Apple and distributes the app through TestFlight and the App Store. If you test a beta through TestFlight, Apple may share crash logs and any feedback or screenshots you send through TestFlight with the developer.</li>
+          <li><strong>Google</strong> is involved only if you choose to sign in with Google.</li>
+        </ul>
+        <p>These services handle information under their own privacy policies: <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>, and <a href="https://policies.google.com/privacy">Google</a>.</p>
       </section>
 
       <section>
         <h2>Keeping and deleting your data</h2>
-        <p>Your data stays on your device until you remove it.</p>
+        <p>We keep your cloud data while your account exists.</p>
         <ul>
-          <li><strong>iOS app:</strong> use <em>Reset this phone</em> in the Profile tab to clear what Forgely saved, or delete the app to remove all of its data.</li>
+          <li><strong>Delete your account:</strong> in the iOS app, go to the Profile tab, find the Account section, and tap <em>Delete account</em>. This deletes your sign-in account and your synced profile, programs, workout logs, cardio logs, lift order, body metrics, and entitlement records from Supabase.</li>
+          <li><strong>Data on your phone:</strong> deleting your account does not erase the copy saved on your iPhone. To remove that, use <em>Reset this phone</em> in the Profile tab, or delete the app.</li>
+          <li><strong>Sign out:</strong> signing out keeps your training on your phone and pauses sync until you sign in again.</li>
           <li><strong>Web prototype:</strong> use <em>Reset this phone</em> in the Profile tab, or clear this site's data in your browser settings.</li>
         </ul>
-        <p>Because we never receive this data, we cannot see, recover, or delete it for you.</p>
+        <p>You can also ask us to delete your account, or ask any privacy question, by emailing the address below.</p>
       </section>
 
       <section>
@@ -127,7 +168,7 @@
 
       <section>
         <h2>Changes to this policy</h2>
-        <p>If Forgely changes how it handles data, for example if accounts or online features are added, we will update this page and change the effective date above.</p>
+        <p>If Forgely changes how it handles data, for example when purchases or public social features are added, we will update this page and change the effective date above.</p>
       </section>
 
       <section>
